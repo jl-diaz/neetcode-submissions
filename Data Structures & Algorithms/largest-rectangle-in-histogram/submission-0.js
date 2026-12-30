@@ -1,0 +1,29 @@
+class Solution {
+    /**
+     * @param {number[]} heights
+     * @return {number}
+     */
+    largestRectangleArea(heights) {
+        let maxArea = 0;
+        const stack = [];
+
+        for (let i = 0; i < heights.length; i++) {
+            let start = i;
+
+            while (stack.length > 0 && stack[stack.length - 1][1] > heights[i]) {
+                const [index, height] = stack.pop();
+                const area = height * (i - index);
+                maxArea = Math.max(maxArea, area);
+                start = index;
+            }
+            stack.push([start, heights[i]]);
+        }
+        
+        for (const [index, height] of stack) {
+            const area = height * (heights.length - index);
+            maxArea = Math.max(maxArea, area);
+        }
+
+        return maxArea;
+    }
+}
